@@ -8,6 +8,7 @@ import BalanceChart from "../../components/BalanceChart";
 import { SITE } from "../../lib/site";
 import { TRACK, TRADES } from "../../lib/track";
 import { replayTrades, money, pct } from "../../lib/replay";
+import CopierPanel from "../../components/CopierPanel";
 
 const QUOTES = [
   "Discipline over dopamine.",
@@ -18,15 +19,16 @@ const QUOTES = [
 ];
 
 const TABS = [
+  { k: "copier", t: "Your copier" },
   { k: "strategy", t: "Strategy" },
   { k: "fee", t: "Fee calculator" },
-  { k: "manage", t: "Your copier" },
+  { k: "manage", t: "Help" },
 ];
 
 export default function MembersArea() {
   const router = useRouter();
   const [user, setUser] = useState(null);
-  const [tab, setTab] = useState("strategy");
+  const [tab, setTab] = useState("copier");
   const [quote, setQuote] = useState(QUOTES[0]);
 
   // Fee calculator inputs: one fee period on a high-water mark
@@ -112,13 +114,9 @@ export default function MembersArea() {
             <Scramble as="h1" text={quote} className="hello-q" />
           </div>
           <div className="btn-row">
-            {SITE.strategyUrl ? (
-              <a className="btn" href={SITE.strategyUrl} target="_blank" rel="noopener noreferrer">
-                Open our strategy
-              </a>
-            ) : (
-              <span className="btn is-off">Strategy link coming soon</span>
-            )}
+            <button type="button" className="btn" onClick={() => setTab("copier")}>
+              Your copier
+            </button>
             <a className="btn-ghost" href="/simulator">
               Simulator
             </a>
@@ -132,6 +130,8 @@ export default function MembersArea() {
             </button>
           ))}
         </div>
+
+        {tab === "copier" && <CopierPanel key="copier" />}
 
         {tab === "strategy" && (
           <section className="pane" key="strategy">
@@ -194,7 +194,7 @@ export default function MembersArea() {
         {tab === "manage" && (
           <section className="pane manage" key="manage">
             {[
-              { t: "Connect the copier", d: "Add the WCU Copier to MT5 on a computer or VPS and paste in your access code. Your code and connection will show here once the copier opens to clients." },
+              { t: "Connect the copier", d: "Create your access code in the Your copier tab, add the WCU Copier to MT5 on a computer or VPS and paste the code in." },
               { t: "Watch your trades", d: "Every copied trade shows in MT5 and here in your members area, with its size, stop loss and take profit." },
               { t: "Add or remove funds", d: "Deposit or withdraw with your broker as usual. The copier sizes the next trade to your new balance." },
               { t: "Pause or stop", d: "Switch the copier off in MT5 whenever you like. Trades already open keep their stop loss and take profit." },
@@ -217,6 +217,7 @@ export default function MembersArea() {
           max-width: 1120px;
           margin: 0 auto;
           display: grid;
+          grid-template-columns: minmax(0, 1fr);
           gap: 20px;
         }
         .top {
@@ -433,10 +434,6 @@ export default function MembersArea() {
           margin: 0;
           color: var(--muted);
           line-height: 1.6;
-        }
-        .is-off {
-          opacity: 0.5;
-          cursor: default;
         }
       `}</style>
     </main>

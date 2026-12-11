@@ -6,6 +6,8 @@ export async function GET() {
       ok: true,
       hasSupabaseUrl: !!process.env.NEXT_PUBLIC_SUPABASE_URL,
       hasAnonKey: !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      hasDatabaseUrl: !!process.env.DATABASE_URL,
+      hasCopierMasterKey: (process.env.COPIER_MASTER_KEY || "").length >= 24,
     },
     { headers: { "Cache-Control": "no-store" } }
   );
