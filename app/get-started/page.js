@@ -6,35 +6,35 @@ import { SITE } from "../../lib/site";
 const STEPS = [
   {
     n: "01",
-    t: "Create your Exness account",
-    d: "Sign up with Exness through our link and verify your identity. Exness is the regulated broker that holds your funds.",
+    t: "Open an MT5 account with any broker",
+    d: `Choose any broker with MetaTrader 5 and gold, and fund it with at least $${SITE.minDepositUsd}. Your money stays in your name, with your broker.`,
   },
   {
     n: "02",
-    t: "Copy the Winners Circle strategy",
-    d: `In Exness Social Trading, find our strategy and invest from $${SITE.minInvestmentUsd}. Trades copy automatically from then on.`,
+    t: "Install the WCU Copier",
+    d: "Create your Winners Circle account, add the copier to MT5 on a computer or VPS, and paste in your access code. Our trades then copy onto your account automatically.",
   },
   {
     n: "03",
-    t: "Pay only when profit exists",
-    d: `Exness takes ${SITE.performanceFeePct}% of new profit at the end of each monthly period. No profit means no fee.`,
+    t: "Pay only when you profit",
+    d: `Every ${SITE.feePeriod} you get a statement for ${SITE.performanceFeePct}% of the new profit on your account. No profit means no fee.`,
   },
 ];
 
 export default function GetStartedPage() {
-  const hasSignup = Boolean(SITE.exnessSignupUrl);
+  const hasCopier = Boolean(SITE.copierUrl);
 
   return (
     <PageShell
       wide
       eyebrow="Get started"
       title="Get started in 3 steps"
-      intro="Open an Exness account, copy our strategy, and only pay a fee when you’re in profit."
+      intro="Use any MT5 broker, install the WCU Copier, and only pay a fee when you’re in profit."
     >
       <div className="btn-row">
-        {hasSignup ? (
-          <a className="btn" href={SITE.exnessSignupUrl} target="_blank" rel="noopener noreferrer">
-            Open Exness account
+        {hasCopier ? (
+          <a className="btn" href={SITE.copierUrl}>
+            Download the WCU Copier
           </a>
         ) : (
           <a className="btn" href="/waitlist">
@@ -69,13 +69,13 @@ export default function GetStartedPage() {
         <div className="card fx-glass fx-hud">
           <span className="fx-eyebrow">Performance fee</span>
           <div className="big fx-gradient-text">{SITE.performanceFeePct}%</div>
-          <p>Of new profit only, charged by Exness each month. You never send money to us directly.</p>
+          <p>Of new profit only, worked out every {SITE.feePeriod} from the trades we copied onto your account. Your trading money never leaves your broker.</p>
         </div>
         <div className="card fx-glass">
           <span className="fx-eyebrow">What you get</span>
           <ul>
-            <li>Every trade copied automatically to your Exness account</li>
-            <li>Members area with the strategy’s record and your fee maths</li>
+            <li>Every trade copied automatically to your MT5 account, at any broker</li>
+            <li>Members area with your connection, copied trades and statements</li>
             <li>Trade breakdowns and lessons on the framework</li>
             <li>Support and onboarding guidance</li>
           </ul>

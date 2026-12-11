@@ -8,7 +8,7 @@ export default function AiPage() {
     <PageShell
       eyebrow="Assistant"
       title="mini lelefx"
-      intro="Ask how copying through Exness works, how the fee is charged, or about the principles we trade by."
+      intro="Ask how the copier works, how the fee is charged, or about the principles we trade by."
     >
       <MiniLelefx inline />
     </PageShell>

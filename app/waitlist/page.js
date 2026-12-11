@@ -52,7 +52,7 @@ export default function WaitlistPage() {
           <form onSubmit={submit} noValidate>
             <span className="fx-eyebrow">The waitlist</span>
             <h1>Join the Waitlist</h1>
-            <p className="lead">Early access to a disciplined gold trading strategy you copy through Exness. Limited onboarding. No subscriptions.</p>
+            <p className="lead">Early access to a disciplined gold trading strategy, copied onto your own MT5 account at any broker. Limited onboarding. No subscriptions.</p>
 
             <div className="prog" aria-hidden="true">
               {[0, 1, 2].map((n) => (

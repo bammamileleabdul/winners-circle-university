@@ -19,7 +19,7 @@ const TERMS = [
   ["Margin", "Money the broker locks while a trade is open, as a deposit."],
   ["Margin call", "A warning that your equity is getting too low to support your open trades."],
   ["Market structure", "The pattern of highs and lows. Higher highs and higher lows is an uptrend; lower ones a downtrend."],
-  ["Performance fee", "A share of profit paid to the strategy provider. For Winners Circle it’s collected by Exness."],
+  ["Performance fee", "A share of profit paid to the strategy provider. For Winners Circle it’s 30% of new profit, worked out weekly."],
   ["Pip", "The standard unit of price movement. 0.0001 on most currency pairs, 0.01 on yen pairs."],
   ["Risk:reward", "How much you aim to make compared with how much you risk. 2:1 means aiming for twice your risk."],
   ["Short", "A sell trade. Profits if price falls."],

@@ -20,7 +20,7 @@ const QUOTES = [
 const TABS = [
   { k: "strategy", t: "Strategy" },
   { k: "fee", t: "Fee calculator" },
-  { k: "manage", t: "Manage your copy" },
+  { k: "manage", t: "Your copier" },
 ];
 
 export default function MembersArea() {
@@ -29,10 +29,10 @@ export default function MembersArea() {
   const [tab, setTab] = useState("strategy");
   const [quote, setQuote] = useState(QUOTES[0]);
 
-  // Fee calculator inputs (mirrors the Exness performance-fee formula)
-  const [invested, setInvested] = useState("500");
-  const [equity, setEquity] = useState("560");
-  const [paid, setPaid] = useState("0");
+  // Fee calculator inputs: one fee period on a high-water mark
+  const [hwm, setHwm] = useState("500");
+  const [endBal, setEndBal] = useState("560");
+  const [netDep, setNetDep] = useState("0");
 
   useEffect(() => {
     let mounted = true;
@@ -62,14 +62,14 @@ export default function MembersArea() {
   const growth = useMemo(() => replayTrades(1000, TRADES, 14, 0, "step"), []);
   const totalReturn = (growth.end / 1000 - 1) * 100;
 
+  // Deposits raise the bar and withdrawals lower it, so only trading profit is charged
   const fee = useMemo(() => {
-    const inv = parseFloat(invested) || 0;
-    const eq = parseFloat(equity) || 0;
-    const pd = parseFloat(paid) || 0;
-    const rate = SITE.performanceFeePct / 100;
-    const due = Math.max(0, (eq + pd - inv) * rate - pd);
-    return { due, keep: eq - due, profit: eq + pd - inv };
-  }, [invested, equity, paid]);
+    const mark = (parseFloat(hwm) || 0) + (parseFloat(netDep) || 0);
+    const end = parseFloat(endBal) || 0;
+    const profit = end - mark;
+    const due = Math.max(0, profit) * (SITE.performanceFeePct / 100);
+    return { profit, due, next: Math.max(mark, end) };
+  }, [hwm, endBal, netDep]);
 
   if (!user) {
     return (
@@ -163,28 +163,28 @@ export default function MembersArea() {
             <div className="panel fx-glass fx-hud feegrid">
               <div className="inputs">
                 <p className="muted">
-                  Enter the figures from your Exness Social Trading investment to see the fee at the next monthly
-                  billing, using the same formula Exness uses.
+                  See what this {SITE.feePeriod}’s statement will be. Your high-water mark is your starting balance, or
+                  your highest balance at the end of a {SITE.feePeriod} you were charged for.
                 </p>
                 <div>
-                  <label className="fx-label" htmlFor="f-inv">Amount invested ($)</label>
-                  <input id="f-inv" className="fx-input" type="number" inputMode="decimal" value={invested} onChange={(e) => setInvested(e.target.value)} />
+                  <label className="fx-label" htmlFor="f-hwm">High-water mark ($)</label>
+                  <input id="f-hwm" className="fx-input" type="number" inputMode="decimal" value={hwm} onChange={(e) => setHwm(e.target.value)} />
                 </div>
                 <div>
-                  <label className="fx-label" htmlFor="f-eq">Current investment equity ($)</label>
-                  <input id="f-eq" className="fx-input" type="number" inputMode="decimal" value={equity} onChange={(e) => setEquity(e.target.value)} />
+                  <label className="fx-label" htmlFor="f-end">Balance at the end of the {SITE.feePeriod} ($)</label>
+                  <input id="f-end" className="fx-input" type="number" inputMode="decimal" value={endBal} onChange={(e) => setEndBal(e.target.value)} />
                 </div>
                 <div>
-                  <label className="fx-label" htmlFor="f-paid">Fees already paid ($)</label>
-                  <input id="f-paid" className="fx-input" type="number" inputMode="decimal" value={paid} onChange={(e) => setPaid(e.target.value)} />
+                  <label className="fx-label" htmlFor="f-dep">Deposits minus withdrawals this {SITE.feePeriod} ($)</label>
+                  <input id="f-dep" className="fx-input" type="number" inputMode="decimal" value={netDep} onChange={(e) => setNetDep(e.target.value)} />
                 </div>
               </div>
               <div className="out">
-                <div><span>Profit so far</span><b className={fee.profit >= 0 ? "" : "down"}>{money(fee.profit)}</b></div>
+                <div><span>New profit</span><b className={fee.profit >= 0 ? "" : "down"}>{money(fee.profit)}</b></div>
                 <div><span>Fee due ({SITE.performanceFeePct}%)</span><b>{money(fee.due)}</b></div>
-                <div className="hl"><span>You keep</span><b className="up">{money(fee.keep)}</b></div>
+                <div className="hl"><span>Next high-water mark</span><b className="up">{money(fee.next)}</b></div>
                 <p className="formula">
-                  (equity + fees paid − invested) × {SITE.performanceFeePct}% − fees paid
+                  (end balance − high-water mark − net deposits) × {SITE.performanceFeePct}%, never below $0
                 </p>
               </div>
             </div>
@@ -194,9 +194,10 @@ export default function MembersArea() {
         {tab === "manage" && (
           <section className="pane manage" key="manage">
             {[
-              { t: "Watch your trades", d: "Every copied trade appears live in the Exness Social Trading app under your investment." },
-              { t: "Add or remove funds", d: "Top up or withdraw part of your investment from the app. Copying adjusts to the new amount." },
-              { t: "Stop copying", d: "Press Stop copying on your investment. Open trades close and the money returns to your wallet." },
+              { t: "Connect the copier", d: "Add the WCU Copier to MT5 on a computer or VPS and paste in your access code. Your code and connection will show here once the copier opens to clients." },
+              { t: "Watch your trades", d: "Every copied trade shows in MT5 and here in your members area, with its size, stop loss and take profit." },
+              { t: "Add or remove funds", d: "Deposit or withdraw with your broker as usual. The copier sizes the next trade to your new balance." },
+              { t: "Pause or stop", d: "Switch the copier off in MT5 whenever you like. Trades already open keep their stop loss and take profit." },
               { t: "Get help", d: `Questions about your copy or the fee? Email ${SITE.supportEmail}.` },
             ].map((c) => (
               <div key={c.t} className="m-card fx-glass fx-tilt">

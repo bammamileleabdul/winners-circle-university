@@ -19,8 +19,8 @@ const PRINCIPLES = [
 
 const HUB = [
   { href: "/learn", k: "Academy", t: "Learn Trading", d: "Missions, blackjack and mini-games. Earn pips and rank from Rookie to Winner.", icon: "M4 8l12-4 12 4-12 4zM8 10v7c0 2 4 4 8 4s8-2 8-4v-7M28 8v8" },
-  { href: "/get-started", k: "Start", t: "Get Started", d: "Open your Exness account and start copying in 3 steps.", icon: "M5 25h6v-6h6v-6h6V7h4" },
-  { href: "/copy-trading", k: "Copy", t: "Copy Trading", d: "How copying through Exness works. No passwords, ever.", icon: "M9 9h12v12H9zM13 5h14v14" },
+  { href: "/get-started", k: "Start", t: "Get Started", d: "Any MT5 broker, one copier, three steps.", icon: "M5 25h6v-6h6v-6h6V7h4" },
+  { href: "/copy-trading", k: "Copy", t: "Copy Trading", d: "How our trades reach your account. No passwords, ever.", icon: "M9 9h12v12H9zM13 5h14v14" },
   { href: "/how", k: "Method", t: "How It Works", d: "The risk framework behind every trade.", icon: "M16 5a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 5v6l4 3" },
   { href: "/simulator", k: "Replay", t: "Simulator", d: "Replay 75 real signals from our Telegram, wins and losses.", icon: "M4 26h24M7 21l6-7 5 4 8-11M22 7h4v4" },
   { href: "/client-portal", k: "Members", t: "Members Area", d: "Track the strategy, your fee maths and lessons.", icon: "M5 7h22v18H5zM5 12h22M10 20h4M18 20h4" },
@@ -72,8 +72,8 @@ export default function Home() {
                 <Scramble text="University" className="hero-l2" delay={250} />
               </h1>
               <p className="hero-p">
-                A disciplined gold trading strategy you can copy through Exness Social Trading. Your money stays in your
-                own Exness account, and a performance fee is only taken when your account is in profit.
+                A disciplined gold trading strategy, copied straight onto your own MT5 account at any broker. Your money
+                stays with your broker, and a fee is only due when our trades have made you a profit.
               </p>
 
               <form className="wl" onSubmit={submitWaitlist} noValidate>
@@ -98,9 +98,9 @@ export default function Home() {
               </a>
 
               <dl className="terms">
-                <div><dt>Copy from</dt><dd>${SITE.minInvestmentUsd}</dd></div>
+                <div><dt>Start from</dt><dd>${SITE.minDepositUsd}</dd></div>
                 <div><dt>Performance fee</dt><dd>{SITE.performanceFeePct}% of profit</dd></div>
-                <div><dt>Losing month</dt><dd>$0 fee</dd></div>
+                <div><dt>Losing {SITE.feePeriod}</dt><dd>$0 fee</dd></div>
                 <div><dt>Stop copying</dt><dd>Any time</dd></div>
               </dl>
             </div>
@@ -244,20 +244,20 @@ export default function Home() {
               <span className="fx-eyebrow">Pricing</span>
               <Scramble as="h2" text="We only earn when you do" className="sec-title" />
               <p className="sec-p">
-                No subscriptions and no upfront fees. Exness calculates and collects the performance fee for us, so you
-                never send money to Winners Circle directly.
+                No subscriptions and no upfront fees. You only pay a share of the profit our trades make on your
+                account, worked out every {SITE.feePeriod}.
               </p>
             </div>
             <div className="price">
               <div className="p-card fx-tilt fx-glass fx-hud">
                 <span className="t-k">Performance fee</span>
                 <div className="p-big fx-gradient-text">{SITE.performanceFeePct}%</div>
-                <p>Of new profit only. Charged by Exness at the end of each monthly period. A high-water mark means you never pay twice on the same gains.</p>
+                <p>Of new profit only, worked out at the end of every {SITE.feePeriod}. A high-water mark means you never pay twice on the same gains.</p>
               </div>
               <div className="p-card fx-tilt fx-glass">
                 <span className="t-k">Your money</span>
-                <div className="p-mid">Stays with Exness</div>
-                <p>Funds sit in your own Exness account. Deposit, withdraw or stop copying whenever you choose from the Exness app.</p>
+                <div className="p-mid">Stays with your broker</div>
+                <p>Funds sit in your own MT5 account at any broker you choose. Deposit, withdraw or switch the copier off whenever you like.</p>
               </div>
               <div className="p-card fx-tilt fx-glass">
                 <span className="t-k">Support</span>

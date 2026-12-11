@@ -6,38 +6,48 @@ import { SITE } from "../../lib/site";
 
 const STEPS = [
   {
-    t: "Open an Exness account",
-    d: "Sign up with Exness using our link and complete their identity checks. Exness is the regulated broker that holds your money, not us.",
+    t: "Open an MT5 account with any broker",
+    d: `Pick any broker that offers MetaTrader 5 and gold (XAUUSD), and fund it with at least $${SITE.minDepositUsd}. The money stays in your name, with your broker. We never hold it.`,
   },
   {
-    t: "Fund your account",
-    d: "Deposit with any method Exness offers in your country. The money stays in your name, in your Exness account.",
+    t: "Create your Winners Circle account",
+    d: "Sign up here and you get a private access code for the copier. Your members area shows your connection, every copied trade and your statements.",
   },
   {
-    t: "Find the Winners Circle strategy",
-    d: "Open the Exness Social Trading app (or the web version) and search for the Winners Circle strategy, or use our direct link.",
+    t: "Install the WCU Copier",
+    d: "Add the WCU Copier to MetaTrader 5 on a computer or a VPS (a rented computer that stays on) and paste in your access code. The MT5 phone app can’t run it, so MT5 needs to stay open during market hours.",
   },
   {
-    t: `Invest from $${SITE.minInvestmentUsd}`,
-    d: "Press Invest and choose an amount. Every trade we take is copied automatically, sized in proportion to what you invested.",
+    t: "Choose your risk",
+    d: "Pick how much of your balance each trade can risk. Every trade we take is then placed on your account automatically, sized to your balance and that setting.",
   },
   {
     t: "Stay in control",
-    d: "Watch every trade live in the app. You can stop copying, close positions or withdraw at any time. No emails, no permission needed.",
+    d: "Watch every trade in MT5 and in your members area. Switch the copier off, close a trade or withdraw from your broker whenever you like. No permission needed.",
   },
 ];
 
 export default function CopyTradingPage() {
   const [i, setI] = useState(0);
-  const hasSignup = Boolean(SITE.exnessSignupUrl);
-  const hasStrategy = Boolean(SITE.strategyUrl);
+  const hasCopier = Boolean(SITE.copierUrl);
+  const keep = (v) => (v * (100 - SITE.performanceFeePct)) / 100;
 
   return (
     <PageShell
       eyebrow="Copy trading"
-      title="Copy us through Exness"
-      intro="You never give us a password and we never hold your money. You copy our strategy through Exness Social Trading, and Exness handles the account, the trades and the fee."
+      title="Our trades, on your account"
+      intro="Keep your money with any MT5 broker you like. Install the WCU Copier once, and every trade we take is placed on your account automatically. We never ask for your password and never touch your money."
     >
+      {!hasCopier && (
+        <p className="fx-notice">
+          <b>In testing</b>
+          <span>
+            The WCU Copier is being tested on demo accounts and isn’t open to clients yet. Join the waitlist and we’ll
+            tell you as soon as it is.
+          </span>
+        </p>
+      )}
+
       <div className="stepper fx-glass fx-hud">
         <ol className="rail" role="tablist" aria-label="Steps">
           {STEPS.map((s, k) => (
@@ -69,9 +79,9 @@ export default function CopyTradingPage() {
             <button type="button" className="btn" onClick={() => setI(i + 1)}>
               Next step
             </button>
-          ) : hasSignup ? (
-            <a className="btn" href={SITE.exnessSignupUrl} target="_blank" rel="noopener noreferrer">
-              Open Exness account
+          ) : hasCopier ? (
+            <a className="btn" href={SITE.copierUrl}>
+              Download the WCU Copier
             </a>
           ) : (
             <a className="btn" href="/waitlist">
@@ -82,21 +92,21 @@ export default function CopyTradingPage() {
       </div>
 
       <div className="two">
-        <div className="card fx-glass fx-tilt" data-tilt="4">
+        <div className="card fx-glass fx-tilt">
           <span className="fx-eyebrow">We can</span>
           <ul>
-            <li>Take trades on the Winners Circle strategy account</li>
-            <li>Set and adjust stop loss and take profit on those trades</li>
-            <li>Size risk with the fixed rule: capital ÷ 14 per trade</li>
-            <li>Pause trading when conditions aren’t clean</li>
+            <li>Take trades on our main MT5 account</li>
+            <li>Send each trade to your copier with its stop loss and take profit</li>
+            <li>Size every copied trade to your balance and chosen risk</li>
+            <li>Pause copying for everyone when conditions aren’t clean</li>
           </ul>
         </div>
-        <div className="card fx-glass fx-tilt" data-tilt="4">
+        <div className="card fx-glass fx-tilt">
           <span className="fx-eyebrow">We can’t</span>
           <ul>
-            <li>See or use your Exness password</li>
+            <li>See or use your MT5 password</li>
             <li>Deposit, withdraw or move your money</li>
-            <li>Change your copy amount or stop you leaving</li>
+            <li>Trade on your account once you switch the copier off</li>
             <li>Access your card, bank or other accounts</li>
           </ul>
         </div>
@@ -104,48 +114,44 @@ export default function CopyTradingPage() {
 
       <div className="card fx-glass">
         <span className="fx-eyebrow">The fee</span>
-        <h2 className="h">{SITE.performanceFeePct}% of new profit, collected by Exness</h2>
+        <h2 className="h">{SITE.performanceFeePct}% of new profit, worked out every {SITE.feePeriod}</h2>
         <p>
-          The performance fee is set on the strategy inside Exness. At the end of each monthly period Exness works out
-          the profit on your investment, takes {SITE.performanceFeePct}% of it and pays it to us. If there’s no new
-          profit, there’s no fee. A high-water mark means that after a losing month you pay nothing until your
-          investment is back above its previous peak.
+          At the end of each {SITE.feePeriod} the copier totals the profit our trades made on your account, and your
+          members area shows a statement for {SITE.performanceFeePct}% of it. No new profit means no fee. A high-water
+          mark means that after a losing {SITE.feePeriod} you pay nothing until your account is back above its previous
+          peak. If a statement isn’t paid, copying pauses until it is.
         </p>
         <div className="ex" aria-label="Worked example">
-          <div><span>Invested</span><b>$500</b></div>
-          <div><span>End of month</span><b>$560</b></div>
-          <div><span>Profit</span><b>$60</b></div>
+          <div><span>Start of {SITE.feePeriod}</span><b>$500</b></div>
+          <div><span>End of {SITE.feePeriod}</span><b>$560</b></div>
+          <div><span>New profit</span><b>$60</b></div>
           <div><span>Fee ({SITE.performanceFeePct}%)</span><b>${(60 * SITE.performanceFeePct / 100).toFixed(2)}</b></div>
-          <div><span>You keep</span><b className="gold">${(560 - 60 * SITE.performanceFeePct / 100).toFixed(2)}</b></div>
+          <div><span>You keep</span><b className="gold">${(500 + keep(60)).toFixed(2)}</b></div>
         </div>
         <p className="fine">Example figures only, to show the maths. They are not a forecast.</p>
       </div>
 
       <div className="btn-row">
-        {hasSignup ? (
-          <a className="btn" href={SITE.exnessSignupUrl} target="_blank" rel="noopener noreferrer">
-            Open Exness account
+        {hasCopier ? (
+          <a className="btn" href={SITE.copierUrl}>
+            Download the WCU Copier
           </a>
         ) : (
-          <span className="btn is-off" aria-disabled="true">Exness link coming soon</span>
-        )}
-        {hasStrategy ? (
-          <a className="btn-ghost" href={SITE.strategyUrl} target="_blank" rel="noopener noreferrer">
-            View our strategy
-          </a>
-        ) : (
-          <a className="btn-ghost" href="/waitlist">
-            Get notified at launch
+          <a className="btn" href="/waitlist">
+            Join the waitlist
           </a>
         )}
+        <a className="btn-ghost" href="/simulator">
+          See our real trades
+        </a>
       </div>
 
       <p className="fx-notice">
         <b>Risk</b>
         <span>
           Copying our trades means copying our losses too. Forex and CFDs are high risk and you can lose the money you
-          invest. Only invest what you can afford to lose. Exness Social Trading isn’t available in every country; check
-          it’s offered where you live.
+          deposit. Only use money you can afford to lose. Prices differ between brokers, so your copied trades won’t
+          match ours to the cent, and the copier only works while your MT5 is running.
         </span>
       </p>
 
@@ -299,10 +305,6 @@ export default function CopyTradingPage() {
         .fine {
           font-size: 13px !important;
           color: var(--muted) !important;
-        }
-        .is-off {
-          opacity: 0.5;
-          cursor: default;
         }
       `}</style>
     </PageShell>

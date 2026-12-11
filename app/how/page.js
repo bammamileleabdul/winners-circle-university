@@ -43,11 +43,11 @@ const TABS = [
     body: (
       <>
         <p>
-          You copy the strategy through Exness Social Trading. On new profit, you keep <b>{100 - SITE.performanceFeePct}%</b>{" "}
-          and Winners Circle receives <b>{SITE.performanceFeePct}%</b>, calculated and collected by Exness at the end of
-          each monthly period.
+          The WCU Copier places our trades on your own MT5 account. On new profit, you keep{" "}
+          <b>{100 - SITE.performanceFeePct}%</b> and Winners Circle receives <b>{SITE.performanceFeePct}%</b>, worked out
+          at the end of every {SITE.feePeriod}.
         </p>
-        <p>No profit means no fee. Your money stays in your own Exness account the whole time.</p>
+        <p>No profit means no fee. Your money stays in your own account, at your broker, the whole time.</p>
       </>
     ),
   },

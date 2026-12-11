@@ -11,7 +11,7 @@ export default function MiniLelefx({ inline = false }) {
     {
       role: "assistant",
       content:
-        "I am mini lelefx.\n\nI operate on discipline, risk structure and probability, not prediction.\n\nAsk how copying through Exness works, how the fee works, or about our principles.",
+        "I am mini lelefx.\n\nI operate on discipline, risk structure and probability, not prediction.\n\nAsk how the copier works, how the fee works, or about our principles.",
     },
   ]);
   const chatRef = useRef(null);

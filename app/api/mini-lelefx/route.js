@@ -1,6 +1,6 @@
 // app/api/mini-lelefx/route.js
 import { NextResponse } from "next/server";
-import { SITE } from "../../../lib/site";
+import { FEE_EVERY, SITE } from "../../../lib/site";
 
 // Rules-based "brain" for mini lelefx (no external AI). It explains how things work;
 // it never forecasts profits.
@@ -10,24 +10,25 @@ function miniLelefxReply(rawMessage) {
   const lines = [];
   const fee = SITE.performanceFeePct;
 
-  if (/(copy|exness|social|start|join|sign ?up|connect|how.*work)/.test(lower)) {
+  if (/(copy|copier|broker|mt5|start|join|sign ?up|connect|install|how.*work)/.test(lower)) {
     lines.push(
       `How copying works:\n` +
-        `• Open an Exness account and verify it.\n` +
-        `• In the Exness Social Trading app, find the Winners Circle strategy and press Invest.\n` +
-        `• Choose how much to invest (from $${SITE.minInvestmentUsd}). Trades then copy automatically in proportion to your investment.\n` +
-        `• You can stop copying or withdraw from the app at any time.\n` +
-        `We never ask for your password and never hold your money.`
+        `• Open an MT5 account with any broker that offers gold, funded with at least $${SITE.minDepositUsd}.\n` +
+        `• Create your Winners Circle account and add the WCU Copier to MT5 on a computer or VPS.\n` +
+        `• Paste in your access code and choose your risk. Our trades then copy onto your account automatically, sized to your balance.\n` +
+        `• Switch the copier off or withdraw from your broker whenever you like.\n` +
+        `We never ask for your password and never hold your money.` +
+        (SITE.copierUrl ? "" : `\nThe copier is in testing on demo accounts right now. Join the waitlist to hear when it opens.`)
     );
   }
 
   if (/(fee|30|pay|charge|cost|price)/.test(lower)) {
     lines.push(
       `The fee:\n` +
-        `• ${fee}% of new profit only, set on the strategy inside Exness.\n` +
-        `• Exness calculates it at the end of each monthly period and deducts it from the profit in your investment.\n` +
-        `• High-water mark: after a losing stretch, no fee is charged until your investment is back above its previous peak.\n` +
-        `• No profit means no fee. You never send money to us directly.`
+        `• ${fee}% of the new profit our trades make on your account, worked out every ${SITE.feePeriod}.\n` +
+        `• You get a ${FEE_EVERY} statement in your members area. Deposits never count as profit.\n` +
+        `• High-water mark: after a losing stretch, no fee is charged until your account is back above its previous peak.\n` +
+        `• No profit means no fee.`
     );
   }
 
@@ -75,7 +76,7 @@ function miniLelefxReply(rawMessage) {
     return (
       `I work on structure, not hype.\n\n` +
       `Ask me something like:\n` +
-      `• “How does copying through Exness work?”\n` +
+      `• “How does the copier work?”\n` +
       `• “How is the ${fee}% fee charged?”\n` +
       `• “What’s the risk per trade on 500?”\n` +
       `• “Explain the principles.”\n` +

@@ -27,7 +27,7 @@ export default function SimulatorPage() {
   const [showLog, setShowLog] = useState(false);
 
   const amt = parseFloat(amount);
-  const valid = amt >= SITE.minInvestmentUsd;
+  const valid = amt >= SITE.minDepositUsd;
   const trades = useMemo(() => TRADES.filter((t) => t.t >= PERIODS.find((p) => p.k === period).from), [period]);
   // "Best growth" = the Kelly fraction for 1:1 trades: win rate minus loss rate, from the trades in this period
   const pWin = trades.length ? trades.filter((t) => t.win).length / trades.length : 0;
@@ -52,7 +52,7 @@ export default function SimulatorPage() {
       wide
       eyebrow="Simulator"
       title="Replay the real trades"
-      intro={`Pick a starting amount and a risk level. We replay every public ${TRACK.channel} signal since ${TRACK.from}, wins and losses in the order they happened, with the ${SITE.performanceFeePct}% monthly fee taken off.`}
+      intro={`Pick a starting amount and a risk level. We replay every public ${TRACK.channel} signal since ${TRACK.from}, wins and losses in the order they happened, with the ${SITE.performanceFeePct}% ${SITE.feePeriod}ly fee taken off.`}
     >
       <div className="src fx-glass fx-hud">
         <span className="badge">Real trades</span>
@@ -76,7 +76,7 @@ export default function SimulatorPage() {
             <label className="fx-label" htmlFor="sim-amt">Starting amount (USD)</label>
             <div className="amount">
               <span>$</span>
-              <input id="sim-amt" type="number" inputMode="decimal" min={SITE.minInvestmentUsd} step="10" value={amount} onChange={(e) => setAmount(e.target.value)} />
+              <input id="sim-amt" type="number" inputMode="decimal" min={SITE.minDepositUsd} step="10" value={amount} onChange={(e) => setAmount(e.target.value)} />
             </div>
           </div>
           <div className="chips">
@@ -133,7 +133,7 @@ export default function SimulatorPage() {
             </div>
           </div>
 
-          {!valid && <p className="err">Enter at least ${SITE.minInvestmentUsd}, the minimum investment.</p>}
+          {!valid && <p className="err">Enter at least ${SITE.minDepositUsd}, the minimum deposit.</p>}
           {res && res.blown && (
             <p className="blown">
               <b>Account wiped out</b> on trade {res.played} ({res.points[res.played].label}). With a fixed risk of{" "}
@@ -208,9 +208,9 @@ export default function SimulatorPage() {
           )}
           <p className="fine">
             Hypothetical: assumes every signal was taken at exactly its entry, take profit and stop loss, with risk set by the
-            chosen rule (in “Double at 2×” it never steps back down after a loss) and the fee charged at each month end. Real copied results will
+            chosen rule (in “Double at 2×” it never steps back down after a loss) and the fee charged at the end of each {SITE.feePeriod}. Real copied results will
             differ because of spreads, slippage, timing and position sizing. Past results don’t guarantee future ones.
-            You can lose your whole investment.
+            You can lose everything you deposit.
           </p>
         </div>
       </div>

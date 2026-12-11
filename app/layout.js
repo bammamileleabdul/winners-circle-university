@@ -3,7 +3,7 @@ import FxLayer from "../components/FxLayer";
 
 export const metadata = {
   title: "Winners Circle University",
-  description: "Copy a disciplined gold trading strategy through Exness Social Trading.",
+  description: "A disciplined gold trading strategy, copied onto your own MT5 account at any broker.",
 };
 
 export const viewport = {

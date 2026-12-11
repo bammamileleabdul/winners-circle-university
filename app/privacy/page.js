@@ -18,13 +18,14 @@ export default function PrivacyPage() {
         <ul>
           <li>Account info (such as your email) needed to sign you in to the members area.</li>
           <li>Waitlist details you choose to give us (name, email, country).</li>
+          <li>From the WCU Copier: your MT5 account number, broker server, balance and the trades it copies, so we can size trades, show your history and work out fees.</li>
           <li>Usage and technical logs to prevent abuse and diagnose issues.</li>
         </ul>
 
         <h2>What we never collect</h2>
         <ul>
-          <li>Your Exness or MT5 passwords.</li>
-          <li>Your card or bank details. Deposits, withdrawals and fees happen inside Exness.</li>
+          <li>Your MT5 or broker passwords.</li>
+          <li>Your card or bank details. If you pay a statement by card, those details go to our payment provider, not to us.</li>
         </ul>
 
         <h2>How we use it</h2>

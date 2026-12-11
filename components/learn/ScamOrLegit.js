@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 const CARDS = [
   { t: "“Send me your MT5 password and I’ll trade your account for you.”", scam: true, e: "Never share your password. Real copy trading works through the broker’s own system." },
   { t: "“Guaranteed 10% profit every week. Zero risk.”", scam: true, e: "Nobody can guarantee returns. ‘Zero risk’ in trading is always a lie." },
-  { t: "A strategy on Exness Social Trading showing its full live history, losing months included.", scam: false, e: "Verified, public history with the bad months shown is what honest looks like." },
+  { t: "A copy-trading service that publishes every signal before the result, losing weeks included.", scam: false, e: "Verified, public history with the bad months shown is what honest looks like." },
   { t: "“Send USDT to my personal wallet and I’ll double it in 7 days.”", scam: true, e: "Classic doubling scam. Money sent to a person’s wallet is almost never coming back." },
   { t: "A performance fee that’s only charged on new profit, collected by the broker.", scam: false, e: "Fee only on profit, handled by the broker, means you never send money to anyone directly." },
   { t: "“Recruit 3 friends to unlock your withdrawals.”", scam: true, e: "Pay-to-withdraw and recruit-to-earn are pyramid scheme signs." },

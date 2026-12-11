@@ -47,7 +47,7 @@ export default function SignupPage() {
     <AuthCard
       eyebrow="Members"
       title="Create account"
-      lead="A members account gives you the strategy dashboard, fee maths and lessons. Your trading stays in your Exness account."
+      lead="A members account gives you the strategy dashboard, fee maths and lessons. Your trading stays in your own account, at your broker."
       footer={
         <>
           <span>Already have an account?</span>
